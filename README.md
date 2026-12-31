@@ -6,7 +6,7 @@ If you'd rather build it yourself, install the official [command line version](h
 
 There are no new features here and the Hermes code isn't kept in this repo. Each build downloads the code for a released version from Nous Research and runs their own build script.
 
-I'm not part of Nous Research. If something goes wrong with the Intel build, please [open an issue here](../../issues) and not in their repo.
+This is not an official version.
 
 ## Installing
 

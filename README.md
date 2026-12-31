@@ -17,7 +17,7 @@ You need an Intel Mac with macOS 13 or later. If you have an Apple Silicon Mac, 
 If macOS says the app is damaged, run this and open it again. Change the name to match the app you downloaded.
 
 ```
-xattr -dr com.apple.quarantine "/Applications/Hermes Agent.app"
+xattr -dr com.apple.quarantine "/Applications/Hermes Agent d877855.app"
 ```
 
 You can compare the download with the `.sha256` file on the release page:
@@ -30,14 +30,16 @@ If you'd rather not run an app built by someone else, Nous Research has another 
 
 ## Updates
 
-The app doesn't update itself. A check runs here once a day, and when Hermes has a new stable release it gets built and added to [Releases](../../releases). If they put out more than one in a day, only the newest is built. To hear about new builds, click Watch at the top of this page, then Custom, then Releases.
+The app doesn't update itself. To update, quit Hermes, delete the old app and move the new one to Applications.
+
+A check runs here once a day, and when Hermes has a new stable release it gets built and added to [Releases](../../releases). If they put out more than one in a day, only the newest is built. To hear about new builds, click Watch at the top of this page, then Custom, then Releases.
 
 ## What is different
 
 There are two small changes, both in [change_hermes.py](scripts/change_hermes.py).
 
 - Bitwarden's `bws` tool is left out because its licence doesn't allow sharing copies. Hermes can download it from Bitwarden if you use that feature.
-- Hermes marks builds that aren't official with a red icon and a number, and gives each one a new settings folder. The red icon is still there so you can tell this isn't the official app. The number is gone, and every build uses the same settings folder, `HermesBundledIntel`, so your desktop settings stay when you update. The terminal command is `hermes-intel`.
+- Hermes marks builds that aren't official with a red icon and a number. Both are still there, so you can tell this isn't the official app. The number is the Hermes commit it was built from. Hermes would also start each of these builds with a new settings folder. Here they all use `HermesBundledIntel`, so your desktop settings stay when you update. The terminal command is `hermes-intel`.
 
 Every build runs on GitHub's machines and you can read the full log under [Actions](../../actions).
 

@@ -65,6 +65,8 @@ jobs:
       - name: Build the app with Hermes's own script
         run: cd hermes && scripts/build-bundle.sh
       - name: Check the app
+        env:
+          COMMIT: ${{ steps.src.outputs.commit }}
         run: bash ours/scripts/check_app.sh hermes/apps/desktop/release --launch
       - name: Collect the files to share
         env:

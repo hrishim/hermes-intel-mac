@@ -2,6 +2,8 @@
 
 This repo follows [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research and builds its desktop app for Intel Macs. The official Mac download is for Apple Silicon, so this is for those of us still using Intel Macs.
 
+If you'd rather build it yourself, install the official [command line version](https://github.com/NousResearch/hermes-agent#readme) and run `hermes desktop`. It builds the desktop app on your Mac and opens it.
+
 There are no new features here and the Hermes code isn't kept in this repo. Each build downloads the code for a released version from Nous Research and runs their own build script.
 
 I'm not part of Nous Research. If something goes wrong with the Intel build, please [open an issue here](../../issues) and not in their repo.
@@ -25,8 +27,6 @@ You can compare the download with the `.sha256` file on the release page:
 ```
 shasum -a 256 ~/Downloads/Hermes-Desktop-*-intel-mac-unofficial.zip
 ```
-
-If you'd rather not run an app built by someone else, you can use the official [command line version](https://github.com/NousResearch/hermes-agent#readme). It works on Intel Macs and runs in the terminal, without a graphical window. If you want the desktop app as well, run `hermes desktop` and it will build the app on your own Mac.
 
 ## Updates
 

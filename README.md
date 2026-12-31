@@ -1,6 +1,6 @@
 # Hermes Desktop for Intel Macs (unofficial)
 
-This repo follows [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research and builds its desktop app for Intel Macs. Nous Research doesn't offer an Intel Mac download.
+This repo follows [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research and builds its desktop app for Intel Macs. The official Mac download is for Apple Silicon, so this is for those of us still using Intel Macs.
 
 It is not a fork of the project. There are no new features here and the Hermes code isn't kept in this repo. Each build downloads the code for a released version from Nous Research and runs their own build script.
 

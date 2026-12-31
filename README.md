@@ -2,7 +2,7 @@
 
 This repo follows [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research and builds its desktop app for Intel Macs. The official Mac download is for Apple Silicon, so this is for those of us still using Intel Macs.
 
-It is not a fork of the project. There are no new features here and the Hermes code isn't kept in this repo. Each build downloads the code for a released version from Nous Research and runs their own build script.
+There are no new features here and the Hermes code isn't kept in this repo. Each build downloads the code for a released version from Nous Research and runs their own build script.
 
 I'm not part of Nous Research. If something goes wrong with the Intel build, please [open an issue here](../../issues) and not in their repo.
 

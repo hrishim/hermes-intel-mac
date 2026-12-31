@@ -1,0 +1,121 @@
+name: Intel Mac build
+
+on:
+  schedule:
+    - cron: "23 4 * * *" # once a day, looks for a new Hermes version
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Hermes version to build, such as v1.1.2. Leave empty for the latest."
+        required: false
+        default: ""
+      draft:
+        description: "Keep the release as a draft so it can be tested first"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: intel-build
+  cancel-in-progress: false
+
+jobs:
+  pick:
+    name: Look for a new version
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.pick.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WANTED: ${{ inputs.tag }}
+          EVENT: ${{ github.event_name }}
+        run: python3 scripts/pick_version.py
+
+  build:
+    name: Build ${{ needs.pick.outputs.tag }}
+    needs: pick
+    if: needs.pick.outputs.tag != ''
+    runs-on: macos-15-intel
+    timeout-minutes: 350
+    env:
+      TAG: ${{ needs.pick.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: ours
+          persist-credentials: false
+      - name: Get the Hermes code from Nous Research
+        uses: actions/checkout@v7
+        with:
+          repository: NousResearch/hermes-agent
+          ref: refs/tags/${{ needs.pick.outputs.tag }}
+          path: hermes
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Record the exact Hermes commit
+        id: src
+        run: echo "commit=$(git -C hermes rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Make our two small changes
+        run: python3 ours/scripts/change_hermes.py hermes
+      - name: Build the app with Hermes's own script
+        run: cd hermes && scripts/build-bundle.sh
+      - name: Check the app
+        run: bash ours/scripts/check_app.sh hermes/apps/desktop/release --launch
+      - name: Collect the files to share
+        env:
+          COMMIT: ${{ steps.src.outputs.commit }}
+        run: python3 ours/scripts/make_release_files.py hermes out
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-files
+          path: out
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+
+  publish:
+    name: Publish
+    needs: [pick, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-files
+          path: out
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.pick.outputs.tag }}
+          DRAFT: ${{ github.event_name == 'workflow_dispatch' && inputs.draft }}
+        run: |
+          cd out
+          mv release_notes.md ../notes.md
+          extra=()
+          if [ "$DRAFT" = "true" ]; then extra+=(--draft); fi
+          gh release create "$TAG-intel" ./* --repo "$GITHUB_REPOSITORY" \
+            --title "Hermes Desktop $TAG for Intel Macs (unofficial)" \
+            --notes-file ../notes.md "${extra[@]}"
+      - uses: actions/checkout@v7
+        if: github.event_name == 'schedule' || !inputs.draft
+        with:
+          path: ours
+      - name: Add it to the build list
+        # The commit also counts as activity, so GitHub doesn't pause the daily check.
+        if: github.event_name == 'schedule' || !inputs.draft
+        env:
+          TAG: ${{ needs.pick.outputs.tag }}
+        run: |
+          sum=$(cut -d' ' -f1 out/*.zip.sha256)
+          cd ours
+          echo "| $(date -u +%F) | [$TAG](../../releases/tag/$TAG-intel) | \`$sum\` |" >> BUILDS.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add BUILDS.md
+          git commit -m "Add the $TAG build to the list"
+          git push

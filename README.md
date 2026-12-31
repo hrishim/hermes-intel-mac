@@ -1,0 +1,46 @@
+# Hermes Desktop for Intel Macs (unofficial)
+
+This repo follows [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research and builds its desktop app for Intel Macs. Nous Research doesn't offer an Intel Mac download.
+
+It is not a fork of the project. There are no new features here and the Hermes code isn't kept in this repo. Each build downloads the code for a released version from Nous Research and runs their own build script.
+
+I'm not part of Nous Research. If something goes wrong with the Intel build, please [open an issue here](../../issues) and not in their repo.
+
+## Installing
+
+You need an Intel Mac with macOS 13 or later. If you have an Apple Silicon Mac, use the official download.
+
+1. Download the zip from [Releases](../../releases) and unzip it.
+2. Move the app to Applications and open it. macOS will block it, because it isn't signed with a paid Apple developer account.
+3. Go to System Settings, then Privacy & Security, and click **Open Anyway**.
+
+If macOS says the app is damaged, run this and open it again. Change the name to match the app you downloaded.
+
+```
+xattr -dr com.apple.quarantine "/Applications/Hermes Agent.app"
+```
+
+You can compare the download with the `.sha256` file on the release page:
+
+```
+shasum -a 256 ~/Downloads/Hermes-Desktop-*-intel-mac-unofficial.zip
+```
+
+If you'd rather not run an app built by someone else, Nous Research has another way. Install the Hermes command line version and run `hermes desktop`.
+
+## Updates
+
+The app doesn't update itself. A check runs here once a day, and when Hermes has a new stable release it gets built and added to [Releases](../../releases). If they put out more than one in a day, only the newest is built. To hear about new builds, click Watch at the top of this page, then Custom, then Releases.
+
+## What is different
+
+There are two small changes, both in [change_hermes.py](scripts/change_hermes.py).
+
+- Bitwarden's `bws` tool is left out because its licence doesn't allow sharing copies. Hermes can download it from Bitwarden if you use that feature.
+- Hermes marks builds that aren't official with a red icon and a number, and gives each one a new settings folder. The red icon is still there so you can tell this isn't the official app. The number is gone, and every build uses the same settings folder, `HermesBundledIntel`, so your desktop settings stay when you update. The terminal command is `hermes-intel`.
+
+Every build runs on GitHub's machines and you can read the full log under [Actions](../../actions).
+
+## Licences
+
+Hermes Agent is under the MIT licence, copyright Nous Research. The app also contains other tools under their own licences. One of them is ffmpeg, which is under the GPL, and each release links to its source code. The build files in this repo are under the MIT licence.

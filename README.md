@@ -26,7 +26,7 @@ You can compare the download with the `.sha256` file on the release page:
 shasum -a 256 ~/Downloads/Hermes-Desktop-*-intel-mac-unofficial.zip
 ```
 
-If you'd rather not run an app built by someone else, Nous Research has another way. Install the Hermes command line version and run `hermes desktop`.
+If you'd rather not run an app built by someone else, you can use the official [command line version](https://github.com/NousResearch/hermes-agent#readme). It works on Intel Macs and runs in the terminal, without a graphical window. If you want the desktop app as well, run `hermes desktop` and it will build the app on your own Mac.
 
 ## Updates
 

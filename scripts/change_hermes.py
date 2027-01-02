@@ -3,10 +3,12 @@
 1. Leave out Bitwarden's `bws` tool. Its licence does not allow redistribution. Hermes
    downloads it from Bitwarden if someone turns that feature on.
 2. Keep settings between versions. Hermes gives a build that isn't an official release a red
-   icon, a number and a new settings folder each time. The red icon and the number stay. The
-   number is the Hermes commit that was built, not the commit made below. The settings folder
-   and command name end in "Intel" instead of the number, so settings survive an update and
-   an official install is left alone. In-app updates stay off.
+   icon, a number and a new settings folder each time. The red icon and the number on it stay.
+   The number is the Hermes commit that was built, not the commit made below. The app, settings
+   folder and command names end in "Intel" instead of the number, so settings survive an update
+   and an official install is left alone. Hermes also ties its Python packages to where the app
+   is, so a name that changed each time would leave about 1 GB behind on every update. In-app
+   updates stay off.
 3. Show the right version. Hermes doesn't always update the version in its code for a release,
    and a build like this one uses that number. It is set to the release version in TAG.
 
@@ -32,7 +34,7 @@ CHANGES = [
      "_FIRST_USE_TOOLS = frozenset({\n    \"bws\",\n"),
     (IDENTITY,
      "const displayName = buildCommit\n  ? `${name.display} ${buildCommit}`\n",
-     f"const displayName = buildCommit\n  ? `${{name.display}} {hermes_commit[:7]}`\n"),
+     "const displayName = buildCommit\n  ? `${name.display} Intel`\n"),
     (IDENTITY,
      "const kebabSuffix = buildCommit ? `-${buildCommit}` :",
      "const kebabSuffix = buildCommit ? '-intel' :"),

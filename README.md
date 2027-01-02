@@ -13,7 +13,7 @@ This is not an official version.
 You need an Intel Mac with macOS 13 or later. If you have an Apple Silicon Mac, use the official download.
 
 1. Go to the [latest release](https://github.com/hrishim/hermes-intel-mac/releases/latest). Under Assets, download the file ending in `intel-mac-unofficial.zip` and unzip it. It is about 830 MB.
-2. Move the app to Applications and open it. The icon is red and the name has a short code in it, such as "Hermes Agent d877855". That is the Hermes commit it was built from, not the release number.
+2. Move the app to Applications and open it. It is called Hermes Agent Intel and has a red icon with a short code on it. The code is the Hermes commit it was built from, not the release number. In v1.1.2 and v1.1.3 the code is in the app's name instead of "Intel".
 3. macOS will block the app, because it isn't signed with a paid Apple developer account. Close the warning without moving the app to the Trash.
 4. Open System Settings, click Privacy & Security and scroll down to the Security section near the bottom. Click **Open Anyway** next to the message about Hermes, and enter your Mac password if it asks.
 
@@ -24,7 +24,7 @@ The first start can take several minutes, because Hermes has to set up its Pytho
 If macOS says the app is damaged, run this and open it again. Change the name to match the app you downloaded.
 
 ```
-xattr -dr com.apple.quarantine "/Applications/Hermes Agent d877855.app"
+xattr -dr com.apple.quarantine "/Applications/Hermes Agent Intel.app"
 ```
 
 You can compare the download with the `.sha256` file on the release page:
@@ -44,7 +44,7 @@ A check runs here once a day, and when Hermes has a new stable release it gets b
 There are three small changes, all in [change_hermes.py](scripts/change_hermes.py).
 
 - Bitwarden's `bws` tool is left out because its licence doesn't allow sharing copies. Hermes can download it from Bitwarden if you use that feature.
-- Hermes marks builds that aren't official with a red icon and a number. Both are still there, so you can tell this isn't the official app. The number is the Hermes commit it was built from. Hermes would also start each of these builds with a new settings folder. Here they all use `HermesBundledIntel`, so your desktop settings stay when you update. The terminal command is `hermes-intel`.
+- Hermes marks builds that aren't official with a red icon and a number. Both are still on the icon, so you can tell this isn't the official app. The number is the Hermes commit it was built from. Hermes would also give each of these builds a new name and a new settings folder. Here the app is always called Hermes Agent Intel and uses `HermesBundledIntel`, so your desktop settings stay when you update. The terminal command is `hermes-intel`.
 - The version number in the app is set to the Hermes release it was built from. Hermes doesn't always update that number in its code. The Intel build of v1.1.2 came out before this change, so it shows 1.0.6.
 
 Every build runs on GitHub's machines and you can read the full log under [Actions](../../actions).

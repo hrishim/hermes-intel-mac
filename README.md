@@ -41,10 +41,11 @@ A check runs here once a day, and when Hermes has a new stable release it gets b
 
 ## What is different
 
-There are two small changes, both in [change_hermes.py](scripts/change_hermes.py).
+There are three small changes, all in [change_hermes.py](scripts/change_hermes.py).
 
 - Bitwarden's `bws` tool is left out because its licence doesn't allow sharing copies. Hermes can download it from Bitwarden if you use that feature.
 - Hermes marks builds that aren't official with a red icon and a number. Both are still there, so you can tell this isn't the official app. The number is the Hermes commit it was built from. Hermes would also start each of these builds with a new settings folder. Here they all use `HermesBundledIntel`, so your desktop settings stay when you update. The terminal command is `hermes-intel`.
+- The version number in the app is set to the Hermes release it was built from. Hermes doesn't always update that number in its code. The Intel build of v1.1.2 came out before this change, so it shows 1.0.6.
 
 Every build runs on GitHub's machines and you can read the full log under [Actions](../../actions).
 

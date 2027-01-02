@@ -35,7 +35,7 @@ here = pathlib.Path(__file__).resolve().parent.parent
 
 (out / "release_notes.md").write_text(f"""This is an unofficial Intel Mac build of Hermes Desktop {tag}. It is not made or supported by Nous Research.
 
-Built from [this Hermes commit](https://github.com/NousResearch/hermes-agent/tree/{commit}) with [two small changes](https://github.com/{os.environ.get("GITHUB_REPOSITORY", "")}#what-is-different).
+Built from [this Hermes commit](https://github.com/NousResearch/hermes-agent/tree/{commit}) with [three small changes](https://github.com/{os.environ.get("GITHUB_REPOSITORY", "")}#what-is-different).
 
 The app is not signed, so macOS will block it the first time. The [README](https://github.com/{os.environ.get("GITHUB_REPOSITORY", "")}#installing) explains how to open it. It needs macOS 13 or later and does not update itself.
 

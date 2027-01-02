@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check a finished build. Usage: COMMIT=<Hermes commit> check_app.sh <release folder> [--launch]
+# Check a finished build. Usage: TAG=<version> COMMIT=<Hermes commit> check_app.sh <release folder> [--launch]
 set -euo pipefail
 rel="$1"
 fail() { echo "FAILED: $1" >&2; exit 1; }
@@ -14,6 +14,7 @@ info() { /usr/libexec/PlistBuddy -c "Print :$1" "$app/Contents/Info.plist"; }
 name="Hermes Agent ${COMMIT:0:7}"
 [ "$(basename "$app")" = "$name.app" ] && [ "$(info CFBundleName)" = "$name" ] || fail "the app name is $(info CFBundleName)"
 [ "$(info CFBundleIdentifier)" = "com.nousresearch.hermes-bundled-intel" ] || fail "the app id is $(info CFBundleIdentifier)"
+[ "$(info CFBundleShortVersionString)" = "${TAG#v}" ] || fail "the app version is $(info CFBundleShortVersionString), not ${TAG#v}"
 
 file "$exe" | grep -q x86_64 || fail "the app is not an Intel build"
 [ -d "$tools" ] || fail "the tools folder is missing"

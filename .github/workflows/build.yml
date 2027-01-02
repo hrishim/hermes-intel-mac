@@ -60,7 +60,7 @@ jobs:
       - name: Record the exact Hermes commit
         id: src
         run: echo "commit=$(git -C hermes rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - name: Make our two small changes
+      - name: Make our three small changes
         run: python3 ours/scripts/change_hermes.py hermes
       - name: Build the app with Hermes's own script
         run: cd hermes && scripts/build-bundle.sh

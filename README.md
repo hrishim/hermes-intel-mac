@@ -12,12 +12,14 @@ This is not an official version.
 
 You need an Intel Mac with macOS 13 or later. If you have an Apple Silicon Mac, use the official download.
 
-1. Download the zip from [Releases](../../releases) and unzip it.
+1. Go to the [latest release](https://github.com/hrishim/hermes-intel-mac/releases/latest). Under Assets, download the file ending in `intel-mac-unofficial.zip` and unzip it. It is about 830 MB.
 2. Move the app to Applications and open it. The icon is red and the name has a short code in it, such as "Hermes Agent d877855". That is the Hermes commit it was built from, not the release number.
 3. macOS will block the app, because it isn't signed with a paid Apple developer account. Close the warning without moving the app to the Trash.
 4. Open System Settings, click Privacy & Security and scroll down to the Security section near the bottom. Click **Open Anyway** next to the message about Hermes, and enter your Mac password if it asks.
 
 If you don't see **Open Anyway**, open the app again, close the warning and go back to that page. The button only shows up after macOS has blocked the app, and it goes away after about an hour.
+
+The first start can take several minutes, because Hermes has to set up its Python packages. The icon may bounce in the Dock for a while before a window opens. If the local agent is missing, wait a few minutes, then quit the app and open it again.
 
 If macOS says the app is damaged, run this and open it again. Change the name to match the app you downloaded.
 

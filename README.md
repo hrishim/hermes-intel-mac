@@ -13,7 +13,7 @@ This is not an official version.
 You need an Intel Mac with macOS 13 or later. If you have an Apple Silicon Mac, use the official download.
 
 1. Go to the [latest release](https://github.com/hrishim/hermes-intel-mac/releases/latest). Under Assets, download the file ending in `intel-mac-unofficial.zip` and unzip it. It is about 830 MB.
-2. Move the app to Applications and open it. It is called Hermes Agent Intel and has a red icon with a short code on it. The code is the Hermes commit it was built from, not the release number. In v1.1.2 and v1.1.3 the code is in the app's name instead of "Intel".
+2. Move the app to Applications and open it. It is called Hermes Agent Intel and has a red icon with a short code on it. The code is the Hermes commit it was built from, not the release number. v1.1.2 has the code in its name instead of "Intel".
 3. macOS will block the app, because it isn't signed with a paid Apple developer account. Close the warning without moving the app to the Trash.
 4. Open System Settings, click Privacy & Security and scroll down to the Security section near the bottom. Click **Open Anyway** next to the message about Hermes, and enter your Mac password if it asks.
 
